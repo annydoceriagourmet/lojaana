@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<!--
+  ============ ÍNDICE: COMO EDITAR ============
+  Aperte Ctrl+F e digite o código (ex.: EDITE AQUI 05)
+
+  EDITE AQUI 01 = nome que aparece na aba do navegador
+  EDITE AQUI 02 = CORES DO SITE (modo claro)
+  EDITE AQUI 03 = CORES para celular no modo escuro
+  EDITE AQUI 04 = tamanho das fotos da vitrine (height)
+  EDITE AQUI 05 = MENU do topo
+  EDITE AQUI 06 = PRIMEIRO TÓPICO (título, frase, botão e logo)
+  EDITE AQUI 07 = AÇAÍ (tamanhos, preços e botões)
+  EDITE AQUI 08 = COMPLEMENTOS (cada <li> é um item)
+  EDITE AQUI 09 = DOCERIA (cupcakes, bolos, docinhos e botões)
+  EDITE AQUI 10 = FOTOS DOS BOLOS E DOCES (vitrine)
+  EDITE AQUI 11 = BOTÕES de seta da vitrine
+  EDITE AQUI 12 = ENDEREÇO e HORÁRIO
+  EDITE AQUI 13 = RODAPÉ (direitos autorais e Instagram)
+  EDITE AQUI 14 = NÚMERO dos botões de pedido (55 + DDD + número)
+  EDITE AQUI 15 = desenhos que caem na abertura (lista "itens")
+  EDITE AQUI 16 = CHAT flutuante (frases e opções do assistente)
+  EDITE AQUI 17 = NÚMERO do chat flutuante
+
+  Troque só os textos. Não apague os sinais < > nem as aspas.
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ===================== EDITE AQUI 01: nome que aparece na aba do navegador ===================== -->
+<title>Anna Açaí & Doceria | Peça pelo WhatsApp</title>
+<link rel="icon" href="fotos/logo.webp">
+<meta name="description" content="Açaí cremoso e doces artesanais. Veja o cardápio e peça pelo WhatsApp.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Dancing+Script:wght@700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ===== EDITE AQUI 02: CORES DO SITE (modo claro) =====
+   fundo = fundo da página | texto = letras | roxo = faixas rosas | ouro = bordas */
+:root{
+  color-scheme:light;
+  --fundo:#fff5f8;
+  --texto:#4a2018;
+  --roxo:#f9b9cc;
+  --sobre-roxo:#4a2018;
+  --amarelo:linear-gradient(135deg,#f7dc8b,#d9a12f);
+  --sobre-amarelo:#3d180f;
+  --cartao:#fff;
+  --ouro:#c8912a
+}
+/* ===== EDITE AQUI 03: CORES para celular no modo escuro ===== */
+@media (prefers-color-scheme:dark){:root{
+  color-scheme:dark;
+  --fundo:#241012;
+  --texto:#ffe9ef;
+  --roxo:#572435;
+  --sobre-roxo:#ffe9ef;
+  --cartao:#3a1a20
+}}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--fundo);color:var(--texto);font:1.05rem/1.6 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;line-height:1.05}
+h1{font-size:clamp(2.8rem,8vw,5.5rem)}
+h2{font-size:clamp(2rem,5vw,3rem);margin-bottom:1.5rem}
+a{color:inherit}
+.faixa{padding:4rem max(1.25rem,calc(50% - 530px))}
+.roxo{background:var(--roxo);color:var(--sobre-roxo)}
+nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:3rem}
+nav strong{font:800 1.5rem 'Dancing Script',cursive}
+nav a{margin-left:1.25rem;text-decoration:none}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:2rem;align-items:center}
+.hero p{margin:1.25rem 0 2rem;max-width:30rem}
+.botao{display:inline-block;background:var(--amarelo);color:var(--sobre-amarelo);padding:.9rem 1.6rem;border-radius:99px;font-weight:600;text-decoration:none}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+.item{border:2px solid var(--ouro);background:var(--cartao);border-radius:24px;padding:1.5rem}
+.item h3{font-size:2rem}
+.preco{font-size:1.4rem;font-weight:600;margin:.5rem 0 1rem}
+.extras{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.6rem}
+.extras li{border:2px solid;border-radius:99px;padding:.4rem 1rem}
+footer{text-align:center;padding:1.5rem 1.5rem 6rem}
+@media (max-width:700px){.hero{grid-template-columns:1fr}}
+/* ===== Tamanho da logo e efeito de abertura ===== */
+.logo{width:min(100%,380px);margin:auto;border-radius:50%;box-shadow:0 18px 40px #7a2b4555}
+#abertura{position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:#f9b9cc;overflow:hidden;animation:sair .7s 2.6s forwards;cursor:pointer}
+#abertura img{width:min(75vw,380px);border-radius:50%;animation:entrar 1.2s cubic-bezier(.2,1.5,.4,1) both}
+#abertura span{position:absolute;top:-10%;animation:cair 2.4s linear forwards}
+@keyframes entrar{from{opacity:0;transform:scale(.2) rotate(-25deg)}}
+@keyframes cair{to{transform:translateY(120vh) rotate(360deg)}}
+@keyframes sair{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){#abertura{display:none}}
+/* ===== EDITE AQUI 04: tamanho das fotos da vitrine (height) ===== */
+.vitrine{font-size:1.7rem;margin:3rem 0 1rem}
+.carrossel{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth}
+.carrossel img{flex:0 0 min(85%,360px);height:440px;object-fit:contain;background:var(--cartao);border:2px solid var(--ouro);border-radius:24px;scroll-snap-align:center}
+.setas{text-align:center;margin-top:1rem}
+.setas button{border:0;cursor:pointer;font-size:1.5rem}
+</style>
+</head>
+<body>
+
+<!-- ===================== Tela de abertura (a logo fica em fotos/logo.webp) ===================== -->
+<div id="abertura" aria-hidden="true"><img src="fotos/logo.webp" alt=""></div>
+
+<header class="faixa roxo">
+  <!-- ===================== EDITE AQUI 05: MENU do topo ===================== -->
+<nav>
+    <strong>Anna Açaí & Doceria</strong>
+    <div><a href="#cardapio">Açaí</a><a href="#doces">Doces</a><a href="#visite">Onde estamos</a></div>
+  </nav>
+  <!-- ===================== EDITE AQUI 06: PRIMEIRO TÓPICO (título, frase, botão e logo) ===================== -->
+<div class="hero">
+    <div>
+      <h1>Açaí e doces feitos com carinho</h1>
+      <p>Escolha o tamanho, capriche nos complementos e receba em casa ou retire na loja.</p>
+      <a class="botao zap" data-msg="Olá! Quero fazer um pedido." href="#">Pedir pelo WhatsApp</a>
+    </div>
+    <img class="logo" src="fotos/logo.webp" alt="Logo Anna Açaí &amp; Doceria">
+  </div>
+</header>
+
+<main>
+  <!-- ===================== EDITE AQUI 07: AÇAÍ (tamanhos, preços e botões)
+     data-msg = mensagem que o botão envia ===================== -->
+<section class="faixa" id="cardapio">
+    <h2>Açaí</h2>
+    <div class="grade">
+      <article class="item">
+        <h3>300 ml</h3>
+        <p>Com 2 complementos</p>
+        <p class="preco">R$ 16,00</p>
+        <a class="botao zap" data-msg="Quero um açaí de 300 ml." href="#">Pedir 300 ml</a>
+      </article>
+      <article class="item">
+        <h3>500 ml</h3>
+        <p>Com 3 complementos</p>
+        <p class="preco">R$ 22,00</p>
+        <a class="botao zap" data-msg="Quero um açaí de 500 ml." href="#">Pedir 500 ml</a>
+      </article>
+      <article class="item">
+        <h3>700 ml</h3>
+        <p>Com 4 complementos</p>
+        <p class="preco">R$ 28,00</p>
+        <a class="botao zap" data-msg="Quero um açaí de 700 ml." href="#">Pedir 700 ml</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="faixa">
+    <h2>Complementos</h2>
+    <!-- ===================== EDITE AQUI 08: COMPLEMENTOS (cada <li> é um item) ===================== -->
+<ul class="extras">
+      
+      <li>Banana</li>
+      <li>Morango</li>
+      <li>Granola</li>
+      <li>Leite em pó</li>
+      <li>Leite condensado</li>
+      <li>Paçoca</li>
+      <li>Mel</li>
+      <li>Kiwi</li>
+      <li>Creme de avelã</li>
+      <li>Coco ralado</li>
+    </ul>
+  </section>
+
+  <!-- ===================== EDITE AQUI 09: DOCERIA (cupcakes, bolos, docinhos e botões) ===================== -->
+<section class="faixa" id="doces">
+    <h2>Doceria</h2>
+    <div class="grade">
+      <article class="item">
+        <h3>Cupcakes</h3>
+        <p style="margin-bottom:1rem">Massa fofinha e cobertura cremosa.</p>
+        <a class="botao zap" data-msg="Quero encomendar: Cupcakes." href="#">Encomendar</a>
+      </article>
+      <article class="item">
+        <h3>Bolos</h3>
+        <p style="margin-bottom:1rem">Para aniversários e festas, sob encomenda.</p>
+        <a class="botao zap" data-msg="Quero encomendar: Bolos." href="#">Encomendar</a>
+      </article>
+      <article class="item">
+        <h3>Docinhos</h3>
+        <p style="margin-bottom:1rem">Brigadeiros e beijinhos para sua festa.</p>
+        <a class="botao zap" data-msg="Quero encomendar: Docinhos." href="#">Encomendar</a>
+      </article>
+    </div>
+  <!-- ===================== EDITE AQUI 10: FOTOS DOS BOLOS E DOCES (vitrine)
+     Para trocar: envie a foto para a pasta "fotos" e mude o nome em src="..."
+     Para adicionar: copie uma linha <img ...> . Para tirar: apague a linha ===================== -->
+<h3 class="vitrine">Vitrine de bolos, cupcakes e docinhos</h3>
+    <div class="carrossel" id="carrossel" tabindex="0">
+<img src="fotos/bolo-azul.webp" alt="Bolo azul de 5 anos">
+<img src="fotos/bolo-rosa.webp" alt="Bolo rosa e azul de 1 mês">
+<img src="fotos/mesa-de-festa.webp" alt="Mesa de festa com bolo e docinhos">
+<img src="fotos/bolo-laranja.webp" alt="Bolo laranja de 5 anos">
+<img src="fotos/bolo-borboletas.webp" alt="Bolo de borboletas com copinhos e docinhos">
+<img src="fotos/bolo-no-pote.webp" alt="Bolos no pote com borboletas">
+<img src="fotos/docinhos.webp" alt="Docinhos de chocolate">
+<img src="fotos/creme-de-avela.webp" alt="Creme de avelã usado na loja">
+<img src="fotos/natal-tortas.webp" alt="Cardápio de Natal: torta banoffe 2 kg R$ 100; maracujá ou limão 2 kg R$ 85">
+<img src="fotos/natal-pudim-taca.webp" alt="Cardápio de Natal: pudim 1.100 ml R$ 55; taça da felicidade R$ 100">
+<img src="fotos/natal-pudim-espelhado.webp" alt="Cardápio de Natal: pudim P R$ 45, M R$ 65, G R$ 75">
+    </div>
+    <!-- ===================== EDITE AQUI 11: BOTÕES de seta da vitrine ===================== -->
+<p class="setas"><button class="botao" data-d="-1" aria-label="Foto anterior">‹</button> <button class="botao" data-d="1" aria-label="Próxima foto">›</button></p>
+  </section>
+
+  <!-- ===================== EDITE AQUI 12: ENDEREÇO e HORÁRIO ===================== -->
+<section class="faixa roxo" id="visite">
+    <h2>Onde estamos</h2>
+    <p>Rua Exemplo, 123, Centro, sua cidade</p>
+    <p>Todos os dias, das 11h às 22h</p>
+    <p style="margin-top:1.5rem"><a class="botao zap" data-msg="Olá! Vocês estão abertos?" href="#">Falar com a loja</a></p>
+  </section>
+</main>
+
+<!-- ===================== EDITE AQUI 13: RODAPÉ (direitos autorais e Instagram) ===================== -->
+<footer>
+  <p>© 2026 Anna Açaí & Doceria. Todos os direitos reservados.</p>
+  <p>Site desenvolvido por <strong>Walltech Soluções em Tecnologia</strong>.</p>
+  <p><a href="https://instagram.com/annadoceria.06" target="_blank" rel="noopener">Instagram @annadoceria.06</a></p>
+</footer>
+
+<script>
+// TROQUE pelo seu número: 55 + DDD + número, só dígitos
+// >>> EDITE AQUI 14: NÚMERO dos botões de pedido (55 + DDD + número)
+const WHATSAPP = "5521996892927";
+document.querySelectorAll(".zap").forEach(a => {
+  a.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(a.dataset.msg);
+  a.target = "_blank";
+  a.rel = "noopener";
+});
+// ===== EDITE AQUI 15: desenhos que caem na abertura (lista "itens") =====
+// Efeito de abertura: corações e confeitos caindo
+const abertura = document.getElementById("abertura");
+const itens = ["💗","🧁","🍓","✨","🍒"];
+for (let i = 0; i < 30; i++) {
+  const s = document.createElement("span");
+  s.textContent = itens[i % itens.length];
+  s.style.left = Math.random() * 95 + "%";
+  s.style.fontSize = 1 + Math.random() * 1.5 + "rem";
+  s.style.animationDelay = Math.random() * 1.2 + "s";
+  abertura.appendChild(s);
+}
+abertura.onclick = () => abertura.remove();
+setTimeout(() => abertura.remove(), 3400);
+</script>
+<script>
+const car = document.getElementById("carrossel");
+document.querySelectorAll(".setas button").forEach(b => b.onclick = () =>
+  car.scrollBy({ left: b.dataset.d * (car.querySelector("img").offsetWidth + 16) }));
+</script>
+<script>
+// Vitrine rola conforme o mouse se move sobre as fotos (no celular, segue o dedo)
+(() => {
+  const c = document.getElementById("carrossel");
+  let alvo = 0, quadro = 0;
+  function andar() {
+    const falta = alvo - c.scrollLeft;
+    if (Math.abs(falta) < 2) { c.scrollLeft = alvo; quadro = 0; return; }
+    c.scrollLeft += Math.sign(falta) * Math.max(1, Math.abs(falta) * 0.08);
+    quadro = requestAnimationFrame(andar);
+  }
+  c.addEventListener("pointermove", e => {
+    if (e.pointerType !== "mouse") return;
+    c.style.scrollSnapType = "none";
+    c.style.scrollBehavior = "auto";
+    const r = c.getBoundingClientRect();
+    // 10% de folga em cada borda para alcançar a primeira e a última foto
+    const pos = Math.min(1, Math.max(0, ((e.clientX - r.left) / r.width - 0.1) / 0.8));
+    alvo = pos * (c.scrollWidth - c.clientWidth);
+    if (!quadro) quadro = requestAnimationFrame(andar);
+  });
+  c.addEventListener("pointerleave", e => {
+    if (e.pointerType !== "mouse") return;
+    cancelAnimationFrame(quadro); quadro = 0;
+    c.style.scrollBehavior = "";
+  });
+})();
+</script>
+<style>
+#zbotao,#zchat{position:fixed;right:16px;z-index:8}
+#zbotao{bottom:16px;width:64px;height:64px;border:0;border-radius:50%;background:#25d366;cursor:pointer;box-shadow:0 6px 18px #0005;display:grid;place-items:center}
+#zchat{bottom:92px;width:min(340px,calc(100vw - 32px));max-height:calc(100dvh - 110px);overflow:auto;background:var(--cartao);color:var(--texto);border:2px solid var(--ouro);border-radius:20px;box-shadow:0 12px 30px #0005}
+#zchat[hidden]{display:none}
+.ztopo{background:#075e54;color:#fff;padding:.8rem 1rem;display:flex;justify-content:space-between}
+.ztopo button{background:none;border:0;color:inherit;font-size:1.3rem;cursor:pointer}
+.zcorpo{padding:1rem;display:grid;gap:.6rem}
+.zcorpo button,.zcorpo input{font:inherit;padding:.6rem .9rem;border-radius:99px;border:1px solid var(--ouro);background:transparent;color:inherit;cursor:pointer}
+.zcorpo input{cursor:text;min-width:0;flex:1}
+.zlinha{display:flex;gap:.5rem}
+.zlinha button{background:#25d366;color:#062b14;border:0;font-weight:600}
+</style>
+
+<!-- ===================== EDITE AQUI 16: CHAT flutuante (frases e opções do assistente) ===================== -->
+<div id="zchat" role="dialog" aria-label="Assistente virtual" hidden>
+  <div class="ztopo"><strong>Assistente da Anna</strong><button id="zfechar" aria-label="Fechar">×</button></div>
+  <div class="zcorpo">
+    <p>Oi! 💗 Como posso ajudar? Escolha uma opção ou escreva sua mensagem.</p>
+    <button data-m="Olá! Quero pedir um açaí.">🍇 Pedir açaí</button>
+    <button data-m="Olá! Quero encomendar um bolo.">🎂 Encomendar bolo</button>
+    <button data-m="Olá! Quero encomendar cupcakes e docinhos.">🧁 Cupcakes e docinhos</button>
+    <button data-m="Olá! Quero ver o cardápio de Natal.">🎄 Cardápio de Natal</button>
+    <form class="zlinha" id="zform">
+      <input id="ztexto" placeholder="Sua mensagem" aria-label="Sua mensagem" required>
+      <button>Enviar</button>
+    </form>
+  </div>
+</div>
+<button id="zbotao" aria-label="Abrir assistente no WhatsApp">
+  <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.6-4.8A9 9 0 1 1 8 19.500z"/><path d="M9 8c0 4 3 7 7 7l1-2-2.500-1-1 1c-1.300-.5-2.300-1.500-2.800-2.800l1-1L10.500 7z"/></svg>
+</button>
+
+<script>
+(() => {
+  // >>> EDITE AQUI 17: NÚMERO do chat flutuante
+  const NUMERO = "5521971449963";
+  const chat = document.getElementById("zchat");
+  const enviar = t => window.open("https://wa.me/" + NUMERO + "?text=" + encodeURIComponent(t), "_blank", "noopener");
+  document.getElementById("zbotao").onclick = () => chat.hidden = !chat.hidden;
+  document.getElementById("zfechar").onclick = () => chat.hidden = true;
+  chat.querySelectorAll("[data-m]").forEach(b => b.onclick = () => enviar(b.dataset.m));
+  document.getElementById("zform").onsubmit = e => {
+    e.preventDefault();
+    const campo = document.getElementById("ztexto");
+    if (campo.value.trim()) { enviar(campo.value.trim()); campo.value = ""; }
+  };
+})();
+</script>
+</body>
+</html>
